@@ -1,0 +1,31 @@
+{
+  "category": "buildings",
+  "name": "建筑",
+  "icon": "🏛️",
+  "models": [
+    {
+      "id": "pavilion",
+      "name": "亭子",
+      "file": "pavilion.glb",
+      "thumbnail": "",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "bridge",
+      "name": "小桥",
+      "file": "bridge.glb",
+      "thumbnail": "",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "tower",
+      "name": "塔楼",
+      "file": "tower.glb",
+      "thumbnail": "",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    }
+  ]
+}

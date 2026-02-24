@@ -1,0 +1,31 @@
+{
+  "category": "rockeries",
+  "name": "假山",
+  "icon": "🪨",
+  "models": [
+    {
+      "id": "rockery1",
+      "name": "层叠假山",
+      "file": "rockery1.glb",
+      "thumbnail": "",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "rockery2",
+      "name": "孤峰假山",
+      "file": "rockery2.glb",
+      "thumbnail": "",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "stone",
+      "name": "景观石",
+      "file": "stone.glb",
+      "thumbnail": "",
+      "defaultScale": [0.8, 0.8, 0.8],
+      "defaultY": 0
+    }
+  ]
+}

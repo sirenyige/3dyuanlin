@@ -1,0 +1,247 @@
+{
+  "category": "trees",
+  "name": "树木",
+  "icon": "🌳",
+  "models": [
+    {
+      "id": "2",
+      "name": "树木 2",
+      "file": "2.glb",
+      "thumbnail": "2.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "3",
+      "name": "树木 3",
+      "file": "3.glb",
+      "thumbnail": "3.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "8",
+      "name": "树木 8",
+      "file": "8.glb",
+      "thumbnail": "8.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "9",
+      "name": "树木 9",
+      "file": "9.glb",
+      "thumbnail": "9.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "14",
+      "name": "树木 14",
+      "file": "14.glb",
+      "thumbnail": "14.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "17",
+      "name": "树木 17",
+      "file": "17.glb",
+      "thumbnail": "17.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "21",
+      "name": "树木 21",
+      "file": "21.glb",
+      "thumbnail": "21.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "22",
+      "name": "树木 22",
+      "file": "22.glb",
+      "thumbnail": "22.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "23",
+      "name": "树木 23",
+      "file": "23.glb",
+      "thumbnail": "23.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "24",
+      "name": "树木 24",
+      "file": "24.glb",
+      "thumbnail": "24.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "25",
+      "name": "树木 25",
+      "file": "25.glb",
+      "thumbnail": "25.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "27",
+      "name": "树木 27",
+      "file": "27.glb",
+      "thumbnail": "27.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "28",
+      "name": "树木 28",
+      "file": "28.glb",
+      "thumbnail": "28.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "29",
+      "name": "树木 29",
+      "file": "29.glb",
+      "thumbnail": "29.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "30",
+      "name": "树木 30",
+      "file": "30.glb",
+      "thumbnail": "30.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "31",
+      "name": "树木 31",
+      "file": "31.glb",
+      "thumbnail": "31.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "32",
+      "name": "树木 32",
+      "file": "32.glb",
+      "thumbnail": "32.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "33",
+      "name": "树木 33",
+      "file": "33.glb",
+      "thumbnail": "33.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "34",
+      "name": "树木 34",
+      "file": "34.glb",
+      "thumbnail": "34.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "35",
+      "name": "树木 35",
+      "file": "35.glb",
+      "thumbnail": "35.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "36",
+      "name": "树木 36",
+      "file": "36.glb",
+      "thumbnail": "36.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "38",
+      "name": "树木 38",
+      "file": "38.glb",
+      "thumbnail": "38.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "39",
+      "name": "树木 39",
+      "file": "39.glb",
+      "thumbnail": "39.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "40",
+      "name": "树木 40",
+      "file": "40.glb",
+      "thumbnail": "40.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "41",
+      "name": "树木 41",
+      "file": "41.glb",
+      "thumbnail": "41.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "42",
+      "name": "树木 42",
+      "file": "42.glb",
+      "thumbnail": "42.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "43",
+      "name": "树木 43",
+      "file": "43.glb",
+      "thumbnail": "43.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "44",
+      "name": "树木 44",
+      "file": "44.glb",
+      "thumbnail": "44.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "46",
+      "name": "树木 46",
+      "file": "46.glb",
+      "thumbnail": "46.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    },
+    {
+      "id": "47",
+      "name": "树木 47",
+      "file": "47.glb",
+      "thumbnail": "47.jpg",
+      "defaultScale": [1, 1, 1],
+      "defaultY": 0
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1771922846445,
+  "projectRoot": "E:\\workspace\\3dyuanlin",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "react",
+        "version": "18.2.0",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "18.2.0",
+        "category": "frontend"
+      },
+      {
+        "name": "vite",
+        "version": "5.0.8",
+        "category": "build"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc && vite build",
+      "preview": "vite preview"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": "type-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "public",
+      "src"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "dist": {
+      "path": "dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 1,
+      "lastAccessed": 1771922846415,
+      "keyFiles": [
+        "index.html"
+      ]
+    },
+    "plans": {
+      "path": "plans",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1771922846416,
+      "keyFiles": [
+        "external-model-support.md"
+      ]
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 0,
+      "lastAccessed": 1771922846423,
+      "keyFiles": []
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 3,
+      "lastAccessed": 1771922846423,
+      "keyFiles": [
+        "App.tsx",
+        "index.css",
+        "main.tsx"
+      ]
+    },
+    "dist\\assets": {
+      "path": "dist\\assets",
+      "purpose": "Static assets",
+      "fileCount": 2,
+      "lastAccessed": 1771922846423,
+      "keyFiles": [
+        "index-cqVUZXQt.js",
+        "index-DBMIw5IE.css"
+      ]
+    },
+    "src\\components": {
+      "path": "src\\components",
+      "purpose": "UI components",
+      "fileCount": 4,
+      "lastAccessed": 1771922846424,
+      "keyFiles": [
+        "Canvas3D.tsx",
+        "CLAUDE.md",
+        "GardenElement.tsx"
+      ]
+    },
+    "src\\models": {
+      "path": "src\\models",
+      "purpose": "Data models",
+      "fileCount": 4,
+      "lastAccessed": 1771922846424,
+      "keyFiles": [
+        "CLAUDE.md",
+        "Pavilion.ts",
+        "Rockery.ts"
+      ]
+    },
+    "src\\types": {
+      "path": "src\\types",
+      "purpose": "Type definitions",
+      "fileCount": 2,
+      "lastAccessed": 1771922846424,
+      "keyFiles": [
+        "CLAUDE.md",
+        "garden.ts"
+      ]
+    },
+    "src\\utils": {
+      "path": "src\\utils",
+      "purpose": "Utility functions",
+      "fileCount": 2,
+      "lastAccessed": 1771922846424,
+      "keyFiles": [
+        "CLAUDE.md",
+        "storage.ts"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "src\\App.tsx",
+      "accessCount": 10,
+      "lastAccessed": 1771923042212,
+      "type": "file"
+    },
+    {
+      "path": "src\\stores\\gardenStore.ts",
+      "accessCount": 5,
+      "lastAccessed": 1771922958871,
+      "type": "file"
+    },
+    {
+      "path": "src\\components\\GardenElement.tsx",
+      "accessCount": 4,
+      "lastAccessed": 1771922935569,
+      "type": "file"
+    },
+    {
+      "path": "src\\utils\\storage.ts",
+      "accessCount": 4,
+      "lastAccessed": 1771923097617,
+      "type": "file"
+    },
+    {
+      "path": "src\\types\\garden.ts",
+      "accessCount": 3,
+      "lastAccessed": 1771922883978,
+      "type": "file"
+    },
+    {
+      "path": "src\\services\\modelIndex.ts",
+      "accessCount": 2,
+      "lastAccessed": 1771922904128,
+      "type": "file"
+    },
+    {
+      "path": "src\\components\\Scene.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1771923032178,
+      "type": "file"
+    },
+    {
+      "path": "src\\components\\ModelSelector.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1771923134538,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 1,
+      "lastAccessed": 1771922859426,
+      "type": "file"
+    },
+    {
+      "path": "src\\hooks\\useExternalModel.ts",
+      "accessCount": 1,
+      "lastAccessed": 1771922911515,
+      "type": "file"
+    },
+    {
+      "path": "src\\components\\ExternalModel.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1771922920381,
+      "type": "file"
+    },
+    {
+      "path": "public\\models\\trees\\index.json",
+      "accessCount": 1,
+      "lastAccessed": 1771923055365,
+      "type": "file"
+    },
+    {
+      "path": "public\\models\\rockeries\\index.json",
+      "accessCount": 1,
+      "lastAccessed": 1771923055868,
+      "type": "file"
+    },
+    {
+      "path": "public\\models\\README.md",
+      "accessCount": 1,
+      "lastAccessed": 1771923162470,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}
