@@ -35,7 +35,7 @@ dist-ssr
 
 # Claude Code specific
 .claude/
-.zcf/
+# .zcf/  # 注释掉以允许提交 .zcf 文件夹
 
 # TypeScript cache
 *.tsbuildinfo
