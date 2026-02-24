@@ -6,33 +6,42 @@
 
 ## 项目愿景
 
-打造一个浏览器端的3D园林设计工具，让用户可以直观地布置假山、树木、亭子等传统园林元素，支持场景保存、加载和导出功能。
+打造一个浏览器端的3D园林设计工具，让用户可以直观地布置假山、树木、亭子等传统园林元素，支持场景保存、加载和导出功能。支持程序化模型和外部GLB模型两种渲染方式，并提供模型预加载优化。
 
 ---
 
 ## 架构总览
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                         App.tsx                              │
-│  ┌───────────────────────────────────────────────────────┐  │
-│  │                    左侧工具栏 (UI)                      │  │
-│  │  - 场景管理 (保存/加载/新建/导出/导入)                  │  │
-│  │  - 元素选择 (假山/树木/亭子)                           │  │
-│  │  - 样式变体选择                                       │  │
-│  └───────────────────────────────────────────────────────┘  │
-│  ┌───────────────────────────────────────────────────────┐  │
-│  │                    右侧3D画布                           │  │
-│  │              Canvas3D → Scene → GardenElement          │  │
-│  └───────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘
-                              │
-                    ┌─────────┴─────────┐
-                    ▼                   ▼
-            ┌──────────────┐    ┌──────────────┐
-            │  gardenStore │    │   storage    │
-            │  (Zustand)   │    │(LocalStorage)│
-            └──────────────┘    └──────────────┘
++-------------------------------------------------------------+
+|                         App.tsx                              |
+|  +-------------------------------------------------------+  |
+|  |                    左侧工具栏 (UI)                      |  |
+|  |  - 场景管理 (保存/加载/新建/导出/导入)                  |  |
+|  |  - 模型选择器 (ModelSelector)                          |  |
+|  |  - 分类切换 (树木/建筑/假山)                           |  |
+|  +-------------------------------------------------------+  |
+|  +-------------------------------------------------------+  |
+|  |                    右侧3D画布                           |  |
+|  |         ModelPreloader -> Canvas3D -> Scene            |  |
+|  |                          |                             |  |
+|  |           +--------------+--------------+              |  |
+|  |           |              |              |              |  |
+|  |     GardenElement  ExternalModel  TreeInstanced        |  |
+|  +-------------------------------------------------------+  |
++-------------------------------------------------------------+
+                              |
+                    +---------+---------+
+                    |                   |
+            +--------------+    +--------------+
+            |  gardenStore |    |   storage    |
+            |  (Zustand)   |    |(LocalStorage)|
+            +--------------+    +--------------+
+                    |
+            +--------------+
+            | modelIndex   |
+            | (模型索引)    |
+            +--------------+
 ```
 
 ---
@@ -46,10 +55,16 @@ graph TD
     A --> D["src/stores"]
     A --> E["src/types"]
     A --> F["src/utils"]
+    A --> G["src/hooks"]
+    A --> H["src/services"]
 
     B --> B1["Canvas3D.tsx<br/>3D画布容器"]
     B --> B2["Scene.tsx<br/>场景管理"]
-    B --> B3["GardenElement.tsx<br/>元素渲染"]
+    B --> B3["GardenElement.tsx<br/>程序化模型渲染"]
+    B --> B4["ExternalModel.tsx<br/>外部模型渲染"]
+    B --> B5["ModelSelector.tsx<br/>模型选择器"]
+    B --> B6["ModelPreloader.tsx<br/>模型预加载"]
+    B --> B7["TreeInstanced.tsx<br/>树木实例化"]
 
     C --> C1["Rockery.ts<br/>假山模型"]
     C --> C2["Tree.ts<br/>树木模型"]
@@ -61,15 +76,17 @@ graph TD
 
     F --> F1["storage.ts<br/>存储工具"]
 
-    click B1 "./src/components/CLAUDE.md" "查看 components 模块文档"
-    click B2 "./src/components/CLAUDE.md" "查看 components 模块文档"
-    click B3 "./src/components/CLAUDE.md" "查看 components 模块文档"
-    click C1 "./src/models/CLAUDE.md" "查看 models 模块文档"
-    click C2 "./src/models/CLAUDE.md" "查看 models 模块文档"
-    click C3 "./src/models/CLAUDE.md" "查看 models 模块文档"
-    click D1 "./src/stores/CLAUDE.md" "查看 stores 模块文档"
-    click E1 "./src/types/CLAUDE.md" "查看 types 模块文档"
-    click F1 "./src/utils/CLAUDE.md" "查看 utils 模块文档"
+    G --> G1["useExternalModel.ts<br/>外部模型Hook"]
+
+    H --> H1["modelIndex.ts<br/>模型索引服务"]
+
+    click B "./src/components/CLAUDE.md" "查看 components 模块文档"
+    click C "./src/models/CLAUDE.md" "查看 models 模块文档"
+    click D "./src/stores/CLAUDE.md" "查看 stores 模块文档"
+    click E "./src/types/CLAUDE.md" "查看 types 模块文档"
+    click F "./src/utils/CLAUDE.md" "查看 utils 模块文档"
+    click G "./src/hooks/CLAUDE.md" "查看 hooks 模块文档"
+    click H "./src/services/CLAUDE.md" "查看 services 模块文档"
 ```
 
 ---
@@ -78,11 +95,13 @@ graph TD
 
 | 模块路径 | 职责 | 主要文件 |
 |---------|------|---------|
-| `src/components/` | React组件 - 3D渲染与UI | Canvas3D.tsx, Scene.tsx, GardenElement.tsx |
+| `src/components/` | React组件 - 3D渲染与UI | Canvas3D.tsx, Scene.tsx, GardenElement.tsx, ExternalModel.tsx, ModelSelector.tsx, ModelPreloader.tsx, TreeInstanced.tsx |
 | `src/models/` | 程序化3D模型生成 | Rockery.ts, Tree.ts, Pavilion.ts |
 | `src/stores/` | 全局状态管理 | gardenStore.ts (Zustand) |
 | `src/types/` | TypeScript类型定义 | garden.ts |
 | `src/utils/` | 工具函数 | storage.ts |
+| `src/hooks/` | 自定义React Hooks | useExternalModel.ts |
+| `src/services/` | 服务层 | modelIndex.ts |
 
 ---
 
@@ -93,7 +112,8 @@ graph TD
 - **3D渲染**: Three.js + React Three Fiber (@react-three/fiber)
 - **3D辅助**: React Three Drei (@react-three/drei)
 - **状态管理**: Zustand
-- **样式**: CSS Modules (原生CSS)
+- **样式**: 原生CSS (内联样式)
+- **模型格式**: GLB (GL Transmission Format Binary)
 
 ---
 
@@ -117,15 +137,31 @@ npm run preview
 
 ## 核心功能
 
-### 1. 元素类型 (3类 x 3种样式)
+### 1. 双模型源支持
 
-| 类型 | 样式变体 | 说明 |
-|------|---------|------|
-| **假山** | 层叠假山、孤峰假山、溶洞假山 | 程序化生成的石块组合 |
-| **树木** | 古松、垂柳、梧桐 | 不同形态特征的树种 |
-| **亭子** | 六角亭、四方亭、长廊 | 传统中式建筑结构 |
+| 来源 | 说明 | 使用场景 |
+|------|------|---------|
+| **程序化模型** | 使用Three.js几何体组合生成 | 树木实例化渲染优化 |
+| **外部GLB模型** | 从 `/public/models/` 加载 | 高质量模型展示 |
 
-### 2. 交互操作
+### 2. 元素类型映射
+
+程序化元素类型自动映射到外部GLB模型：
+
+| 类型 | 样式变体 | 对应外部模型 |
+|------|---------|-------------|
+| **假山** | 层叠/孤峰/溶洞 | rockery1, rockery2, stone |
+| **树木** | 古松/垂柳/梧桐 | trees/2, trees/3, trees/8 |
+| **亭子** | 六角/四方/长廊 | pavilion, bridge, tower |
+
+### 3. 性能优化
+
+- **模型预加载**: 启动时预加载所有GLB模型
+- **实例化渲染**: 程序化树木使用 InstancedMesh
+- **模型缓存**: 模型索引使用内存缓存
+- **Suspense加载**: 外部模型异步加载带占位符
+
+### 4. 交互操作
 
 - **左键拖拽**: 旋转视角 (OrbitControls)
 - **右键拖拽**: 平移视角
@@ -134,7 +170,7 @@ npm run preview
 - **右键点击元素**: 删除元素
 - **点击元素**: 选中元素 (显示高亮框)
 
-### 3. 场景管理
+### 5. 场景管理
 
 - **保存**: 存储到 LocalStorage
 - **加载**: 从 LocalStorage 读取场景列表
@@ -159,6 +195,17 @@ npm run preview
 │   └── settings.local.json # 本地设置
 ├── .zcf/plan/current/      # 执行计划
 │   └── 3D园林展示功能.md
+├── public/
+│   └── models/             # 外部GLB模型目录
+│       ├── trees/          # 树木模型
+│       │   ├── index.json
+│       │   └── *.glb
+│       ├── buildings/      # 建筑模型
+│       │   ├── index.json
+│       │   └── *.glb
+│       └── rockeries/      # 假山模型
+│           ├── index.json
+│           └── *.glb
 └── src/
     ├── main.tsx            # React入口
     ├── App.tsx             # 主应用组件
@@ -166,7 +213,11 @@ npm run preview
     ├── components/         # React组件
     │   ├── Canvas3D.tsx
     │   ├── Scene.tsx
-    │   └── GardenElement.tsx
+    │   ├── GardenElement.tsx
+    │   ├── ExternalModel.tsx
+    │   ├── ModelSelector.tsx
+    │   ├── ModelPreloader.tsx
+    │   └── TreeInstanced.tsx
     ├── models/             # 3D模型生成
     │   ├── Rockery.ts
     │   ├── Tree.ts
@@ -175,8 +226,12 @@ npm run preview
     │   └── gardenStore.ts
     ├── types/              # 类型定义
     │   └── garden.ts
-    └── utils/              # 工具函数
-        └── storage.ts
+    ├── utils/              # 工具函数
+    │   └── storage.ts
+    ├── hooks/              # 自定义Hooks
+    │   └── useExternalModel.ts
+    └── services/           # 服务层
+        └── modelIndex.ts
 ```
 
 ---
@@ -187,6 +242,7 @@ npm run preview
 - 组件: PascalCase (如 `Canvas3D.tsx`)
 - 工具/模型: camelCase (如 `gardenStore.ts`)
 - 类型定义: 与模块同名 (如 `garden.ts`)
+- Hooks: use前缀 (如 `useExternalModel.ts`)
 
 ### 导入顺序
 1. React/框架导入
@@ -208,6 +264,7 @@ npm run preview
 1. 在 `src/types/garden.ts` 中:
    - 扩展 `ElementType` 联合类型
    - 在 `ELEMENT_DEFINITIONS` 中添加定义
+   - 在 `ELEMENT_TO_EXTERNAL_MAP` 中添加映射
 
 2. 在 `src/models/` 创建模型生成器:
    - 参考现有模型文件结构
@@ -216,21 +273,40 @@ npm run preview
 3. 在 `src/components/GardenElement.tsx` 中:
    - 在 `useMemo` 的 switch 中添加新 case
 
+4. 添加外部GLB模型:
+   - 将模型文件放入 `public/models/<category>/`
+   - 更新对应分类的 `index.json`
+
 ### 修改场景行为
 
 - 场景状态在 `src/stores/gardenStore.ts` 中管理
 - 3D场景渲染在 `src/components/Scene.tsx` 中
 - 元素交互在 `src/components/GardenElement.tsx` 中
+- 外部模型加载在 `src/hooks/useExternalModel.ts` 中
 
 ### 调整UI布局
 
 - 主UI在 `src/App.tsx` 的左侧工具栏区域
+- 模型选择器在 `src/components/ModelSelector.tsx`
 - 全局样式在 `src/index.css`
 - 组件内联样式使用 React style 属性
+
+### 模型管理
+
+- 模型索引服务: `src/services/modelIndex.ts`
+- 模型分类配置: `public/models/*/index.json`
+- 预加载逻辑: `src/components/ModelPreloader.tsx`
 
 ---
 
 ## 变更记录 (Changelog)
+
+### 2026-02-24 23:36
+- 完整扫描项目结构
+- 更新架构图和模块索引
+- 新增 hooks 和 services 模块文档
+- 添加外部模型支持说明
+- 添加性能优化特性文档
 
 ### 2026-02-24
 - 初始化 AI 上下文文档

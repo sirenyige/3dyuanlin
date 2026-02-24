@@ -91,6 +91,8 @@ const STORAGE_KEY = '3dyuanlin-scenes';
   id: string;
   type: ElementType;
   variant: number;
+  source: 'procedural' | 'external';
+  externalRef?: { category: string, modelId: string };
   position: { x: number, y: number, z: number },  // Vector3 转为普通对象
   rotation: { x: number, y: number, z: number },  // Euler 转为普通对象
   scale: { x: number, y: number, z: number }      // Vector3 转为普通对象
@@ -128,8 +130,25 @@ function serializeScene(name: string, elements: GardenElementData[]): GardenScen
 
 功能:
 - 将 Three.js 的 Vector3/Euler 转为普通对象
-- 添加时间戳
+- 添加时间戳 (createdAt, updatedAt)
 - 返回完整的 GardenScene 对象
+
+实现:
+```typescript
+export function serializeScene(name: string, elements: GardenElementData[]): GardenScene {
+  return {
+    name,
+    elements: elements.map((e) => ({
+      ...e,
+      position: { x: e.position.x, y: e.position.y, z: e.position.z },
+      rotation: { x: e.rotation.x, y: e.rotation.y, z: e.rotation.z },
+      scale: { x: e.scale.x, y: e.scale.y, z: e.scale.z },
+    })),
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  } as unknown as GardenScene;
+}
+```
 
 ### deserializeScene
 
@@ -139,7 +158,51 @@ function deserializeScene(sceneData: GardenScene): GardenElementData[]
 
 功能:
 - 将普通对象转为 Three.js 的 Vector3/Euler
+- 保留 source 和 externalRef 字段
 - 返回元素数组供 store 使用
+
+实现:
+```typescript
+export function deserializeScene(sceneData: GardenScene): GardenElementData[] {
+  return (sceneData.elements as any[]).map((e) => ({
+    id: e.id,
+    type: e.type as ElementType,
+    variant: e.variant,
+    source: (e.source as 'procedural' | 'external') || 'procedural',
+    externalRef: e.externalRef,
+    position: new Vector3(e.position.x, e.position.y, e.position.z),
+    rotation: new Euler(e.rotation.x, e.rotation.y, e.rotation.z),
+    scale: new Vector3(e.scale.x, e.scale.y, e.scale.z),
+  }));
+}
+```
+
+### saveScene
+
+```typescript
+function saveScene(scene: GardenScene): void
+```
+
+功能:
+- 检查是否存在同名场景
+- 存在则更新，不存在则添加
+- 保存到 LocalStorage
+
+实现:
+```typescript
+export function saveScene(scene: GardenScene): void {
+  const scenes = loadAllScenes();
+  const existingIndex = scenes.findIndex((s) => s.name === scene.name);
+
+  if (existingIndex >= 0) {
+    scenes[existingIndex] = scene;  // 更新
+  } else {
+    scenes.push(scene);  // 添加
+  }
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(scenes));
+}
+```
 
 ### exportSceneToFile
 
@@ -147,10 +210,28 @@ function deserializeScene(sceneData: GardenScene): GardenElementData[]
 function exportSceneToFile(scene: GardenScene): void
 ```
 
-实现:
+功能:
 - 使用 `JSON.stringify(scene, null, 2)` 格式化 JSON
 - 创建 Blob 对象
 - 使用临时 `<a>` 元素触发下载
+- 清理 URL 对象
+
+实现:
+```typescript
+export function exportSceneToFile(scene: GardenScene): void {
+  const dataStr = JSON.stringify(scene, null, 2);
+  const dataBlob = new Blob([dataStr], { type: 'application/json' });
+  const url = URL.createObjectURL(dataBlob);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${scene.name}.json`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+```
 
 ### importSceneFromFile
 
@@ -158,10 +239,30 @@ function exportSceneToFile(scene: GardenScene): void
 function importSceneFromFile(file: File): Promise<GardenScene>
 ```
 
-实现:
+功能:
 - 使用 `FileReader` 读取文件
 - 解析 JSON
 - 返回 GardenScene 对象
+- 错误处理
+
+实现:
+```typescript
+export function importSceneFromFile(file: File): Promise<GardenScene> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const scene = JSON.parse(e.target?.result as string) as GardenScene;
+        resolve(scene);
+      } catch (error) {
+        reject(new Error('无效的场景文件格式'));
+      }
+    };
+    reader.onerror = () => reject(new Error('文件读取失败'));
+    reader.readAsText(file);
+  });
+}
+```
 
 ---
 
@@ -173,6 +274,7 @@ function importSceneFromFile(file: File): Promise<GardenScene>
 - 序列化/反序列化单元测试
 - LocalStorage 操作测试 (使用 mock)
 - 文件导入导出测试
+- 边界情况测试 (空场景、大量元素等)
 
 ---
 
@@ -188,20 +290,54 @@ const STORAGE_KEY = 'my-app-scenes';
 可以扩展 storage.ts，添加:
 ```typescript
 export async function saveSceneToCloud(scene: GardenScene): Promise<void> {
-  // 调用后端 API
+  const response = await fetch('/api/scenes', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(scene),
+  });
+  if (!response.ok) throw new Error('保存失败');
 }
 
 export async function loadScenesFromCloud(): Promise<GardenScene[]> {
-  // 调用后端 API
+  const response = await fetch('/api/scenes');
+  if (!response.ok) throw new Error('加载失败');
+  return response.json();
 }
 ```
 
 ### Q: 如何支持更多文件格式?
 可以添加导出为 OBJ/GLTF 等3D格式的功能:
 ```typescript
+import { OBJExporter } from 'three/examples/jsm/exporters/OBJExporter';
+
 export function exportSceneToOBJ(elements: GardenElementData[]): string {
-  // 使用 Three.js 的 OBJExporter
+  const exporter = new OBJExporter();
+  const scene = new THREE.Scene();
+
+  elements.forEach((el) => {
+    // 创建模型并添加到场景
+    const model = createModel(el);
+    scene.add(model);
+  });
+
+  return exporter.parse(scene);
 }
+```
+
+### Q: LocalStorage 有容量限制吗?
+是的，通常为 5-10MB。如果场景很大，建议:
+1. 使用 IndexedDB 替代
+2. 压缩数据
+3. 分块存储
+
+### Q: 如何处理序列化中的循环引用?
+Three.js 对象可能有循环引用。当前使用手动映射方式避免。如果需要更复杂的数据，可以使用:
+```typescript
+import { ObjectLoader } from 'three';
+
+const loader = new ObjectLoader();
+const json = object.toJSON();
+const obj = loader.parse(json);
 ```
 
 ---
@@ -210,11 +346,16 @@ export function exportSceneToOBJ(elements: GardenElementData[]): string {
 
 | 文件 | 大小 | 说明 |
 |------|------|------|
-| `storage.ts` | ~102行 | 存储工具函数 |
+| `storage.ts` | ~104行 | 存储工具函数 |
 
 ---
 
 ## 变更记录 (Changelog)
+
+### 2026-02-24 23:36
+- 添加 source 和 externalRef 字段处理
+- 添加函数详解实现
+- 添加云端存储扩展建议
 
 ### 2026-02-24
 - 初始化模块文档
